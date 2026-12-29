@@ -31,6 +31,7 @@
   "scenes": [
     {
       "file": "scene_01.mp4",
+      "framing": "multi",
       "trim_in": 0,
       "trim_out": 6.45,
       "speed": 1.04,
@@ -52,6 +53,7 @@
     },
     {
       "file": "scene_02.mp4",
+      "framing": "solo",
       "trim_in": 0.15,
       "trim_out": 5.65,
       "speed": 1.05,
@@ -81,6 +83,7 @@
     },
     {
       "file": "scene_03.mp4",
+      "framing": "solo",
       "trim_in": 0.05,
       "trim_out": 5.7,
       "speed": 1.04,
@@ -97,6 +100,7 @@
     },
     {
       "file": "scene_04.mp4",
+      "framing": "solo",
       "trim_in": 0,
       "trim_out": 6.45,
       "speed": 1,
@@ -131,6 +135,7 @@
     },
     {
       "file": "scene_05.mp4",
+      "framing": "multi",
       "trim_in": 0,
       "trim_out": 6.75,
       "speed": 1,
@@ -173,6 +178,7 @@
     },
     {
       "file": "scene_06.mp4",
+      "framing": "multi",
       "trim_in": 0,
       "trim_out": 3,
       "speed": 1,

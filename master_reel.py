@@ -39,7 +39,7 @@ def probe(path):
     raw=subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration:stream=codec_type","-of","json",str(path)],text=True)
     return json.loads(raw)
 
-def zoom_filter(effects, length, idx):
+def zoom_filter(effects, length, idx, framing=None):
     zooms=[x for x in effects if x.get("type") in ("crash_zoom","punch_in")]
     shakes=[x for x in effects if x.get("type")=="impact_shake"]
     if len(zooms)>1 or len(shakes)>1 or len(zooms)+len(shakes)!=len(effects):
@@ -47,9 +47,10 @@ def zoom_filter(effects, length, idx):
     if not effects: return []
     if zooms:
         z=zooms[0]
-        if z.get("framing") not in (None,"solo","multi"):
+        shot = framing if framing is not None else z.get("framing")
+        if shot not in (None,"solo","multi"):
             raise ValueError("Camera framing must be solo or multi")
-        cap=1.20 if z.get("framing")=="solo" else 1.10
+        cap=1.20 if shot=="solo" else 1.10
         req=num(z.get("zoom",1),"zoom",1,1.20)
         effective=min(req,cap)
         if req>cap: LOG.warning("Scene %d: %.2fx zoom safely capped to %.2fx (multi/unspecified framing)",idx,req,cap)
@@ -100,7 +101,7 @@ def validate(cue, folder):
         duration=(end-start)/speed
         num(scene.get("audio_lead_j_cut_s",0),"J cut",0,.22)
         num(scene.get("audio_tail_l_cut_s",0),"L cut",0,.22)
-        zoom_filter(scene.get("camera_fx",[]),duration,i)
+        zoom_filter(scene.get("camera_fx",[]),duration,i,scene.get("framing"))
         for cue_sfx in scene.get("sfx",[]):
             asset(cue_sfx["file"],"assets/sfx")
             num(cue_sfx["at_s"],"SFX at_s",0,duration)
@@ -144,9 +145,9 @@ def main():
         v=f"v{i}"; d=f"d{i}"
         vf=[f"[{idx}:v]trim=start={f(a)}:end={f(b)}","setpts=PTS-STARTPTS",f"setpts=PTS/{f(speed)}",
             "scale=1080:1920:flags=lanczos","setsar=1","fps=30"]
-        vf+=zoom_filter(scene.get("camera_fx",[]),duration,i)
-        vf+=["eq=contrast=1.04:saturation=1.08:gamma=1.01","unsharp=5:5:0.45:5:5:0.0","format=yuv420p",f"[{v}]"]
-        graph.append(",".join(vf)); videos.append(f"[{v}]")
+        vf+=zoom_filter(scene.get("camera_fx",[]),duration,i,scene.get("framing"))
+        vf+=["setsar=1","eq=contrast=1.04:saturation=1.08:gamma=1.01","unsharp=5:5:0.45:5:5:0.0","format=yuv420p"]
+        graph.append(",".join(vf)+f"[{v}]"); videos.append(f"[{v}]")
         # J/L bridges use actual source audio shoulder, rather than shifting synchronized speech.
         lead=min(scene.get("audio_lead_j_cut_s",0),a/speed)
         tail=min(scene.get("audio_tail_l_cut_s",0),max(0,(source_length-b)/speed))
@@ -161,7 +162,7 @@ def main():
         voices.append(f"[{d}]")
     graph.append("".join(videos)+f"concat=n={len(videos)}:v=1:a=0[video]")
     graph.append(f"[{logo_index}:v]format=rgba,scale=130:-1:flags=lanczos[logo]")
-    graph.append("[video][logo]overlay=x=W-w-18:y=H-h-18:format=auto:shortest=1,format=yuv420p[vout]")
+    graph.append("[video][logo]overlay=x=W-w-18:y=H-h-18:format=auto:eof_action=repeat,format=yuv420p[vout]")
     graph.append("".join(voices)+f"amix=inputs={len(voices)}:normalize=0:dropout_transition=0,"
         f"atrim=duration={f(total)},highpass=f=85,equalizer=f=3000:t=q:w=1.2:g=2.5,"
         "acompressor=threshold=-18dB:ratio=3:attack=8:release=120,"
