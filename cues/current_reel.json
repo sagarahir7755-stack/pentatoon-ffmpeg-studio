@@ -1,0 +1,199 @@
+{
+  "reel_id": "udhari-wala-boss-01",
+  "titles": {
+    "youtube_shorts": "500 Ka Boss, 10 Ki Chai Udhaar 😂 Romanbhau Ki Pol Khul Gayi",
+    "instagram_reels": "Gaon Ka Boss vs 10 Rupaye Ki Chai 😂🔥 PentaToon",
+    "facebook_reels": "Romanbhau Ka 500 Wala Bhaukaal Ek Second Mein Hawa Ho Gaya 😂"
+  },
+  "bgm_segments": [
+    {
+      "file": "bgm/desi_swag_boss.mp3",
+      "start_scene": 1,
+      "end_scene": 3,
+      "base_gain_db": -18
+    },
+    {
+      "file": "bgm/sneaky_pizzicato.mp3",
+      "start_scene": 4,
+      "start_offset_s": 1,
+      "end_scene": 6,
+      "base_gain_db": -17,
+      "finale_swell_db": 3
+    }
+  ],
+  "bgm_freeze_drops": [
+    {
+      "scene": 4,
+      "at_s": 0.05,
+      "duration_s": 0.95
+    }
+  ],
+  "scenes": [
+    {
+      "file": "scene_01.mp4",
+      "trim_in": 0,
+      "trim_out": 6.45,
+      "speed": 1.04,
+      "audio_lead_j_cut_s": 0,
+      "audio_tail_l_cut_s": 0.12,
+      "camera_fx": [],
+      "sfx": [
+        {
+          "file": "assets/sfx/whoosh.mp3",
+          "at_s": 1.8,
+          "gain_db": -11
+        },
+        {
+          "file": "assets/sfx/pop.mp3",
+          "at_s": 4,
+          "gain_db": -11
+        }
+      ]
+    },
+    {
+      "file": "scene_02.mp4",
+      "trim_in": 0.15,
+      "trim_out": 5.65,
+      "speed": 1.05,
+      "audio_lead_j_cut_s": 0.12,
+      "audio_tail_l_cut_s": 0.1,
+      "camera_fx": [
+        {
+          "type": "crash_zoom",
+          "at_s": 3.25,
+          "duration_s": 0.2,
+          "hold_s": 1.4,
+          "zoom": 1.14
+        }
+      ],
+      "sfx": [
+        {
+          "file": "assets/sfx/pop.mp3",
+          "at_s": 0.45,
+          "gain_db": -11
+        },
+        {
+          "file": "assets/sfx/cash_register.mp3",
+          "at_s": 3.3,
+          "gain_db": -9
+        }
+      ]
+    },
+    {
+      "file": "scene_03.mp4",
+      "trim_in": 0.05,
+      "trim_out": 5.7,
+      "speed": 1.04,
+      "audio_lead_j_cut_s": 0.12,
+      "audio_tail_l_cut_s": 0.15,
+      "camera_fx": [],
+      "sfx": [
+        {
+          "file": "assets/sfx/whoosh.mp3",
+          "at_s": 2.1,
+          "gain_db": -11
+        }
+      ]
+    },
+    {
+      "file": "scene_04.mp4",
+      "trim_in": 0,
+      "trim_out": 6.45,
+      "speed": 1,
+      "audio_lead_j_cut_s": 0,
+      "audio_tail_l_cut_s": 0.15,
+      "camera_fx": [
+        {
+          "type": "crash_zoom",
+          "at_s": 0.15,
+          "duration_s": 0.2,
+          "hold_s": 1.2,
+          "zoom": 1.15
+        }
+      ],
+      "sfx": [
+        {
+          "file": "assets/sfx/record_scratch.mp3",
+          "at_s": 0.05,
+          "gain_db": -8
+        },
+        {
+          "file": "assets/sfx/pop.mp3",
+          "at_s": 2.2,
+          "gain_db": -11
+        },
+        {
+          "file": "assets/sfx/quack_fail.mp3",
+          "at_s": 4.95,
+          "gain_db": -10
+        }
+      ]
+    },
+    {
+      "file": "scene_05.mp4",
+      "trim_in": 0,
+      "trim_out": 6.75,
+      "speed": 1,
+      "audio_lead_j_cut_s": 0,
+      "audio_tail_l_cut_s": 0.12,
+      "camera_fx": [
+        {
+          "type": "crash_zoom",
+          "at_s": 0.2,
+          "duration_s": 0.2,
+          "hold_s": 1.1,
+          "zoom": 1.1
+        },
+        {
+          "type": "impact_shake",
+          "at_s": 0.2,
+          "duration_s": 0.24,
+          "strength_px": 7
+        }
+      ],
+      "sfx": [
+        {
+          "file": "assets/sfx/gulp.mp3",
+          "at_s": 0.15,
+          "gain_db": -9
+        },
+        {
+          "file": "assets/sfx/dramatic_sting.mp3",
+          "at_s": 0.25,
+          "gain_db": -10
+        },
+        {
+          "file": "assets/sfx/tiptoe_pizzicato.mp3",
+          "at_s": 4.8,
+          "trim_start": 0,
+          "duration": 1.95,
+          "gain_db": -11
+        }
+      ]
+    },
+    {
+      "file": "scene_06.mp4",
+      "trim_in": 0,
+      "trim_out": 3,
+      "speed": 1,
+      "audio_lead_j_cut_s": 0,
+      "audio_tail_l_cut_s": 0,
+      "camera_fx": [
+        {
+          "type": "crash_zoom",
+          "at_s": 0.45,
+          "duration_s": 0.3,
+          "hold_s": 2.2,
+          "zoom": 1.08
+        }
+      ],
+      "sfx": [
+        {
+          "file": "assets/sfx/comic_stinger.mp3",
+          "at_s": 0.45,
+          "gain_db": -13
+        }
+      ]
+    }
+  ]
+}

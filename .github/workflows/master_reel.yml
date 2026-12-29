@@ -1,0 +1,82 @@
+name: PentaToon Cinema Master Reel
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: GitHub Release tag containing scene_*.mp4
+        required: true
+        type: string
+      cue_file:
+        description: JSON cue sheet
+        required: false
+        default: cues/current_reel.json
+        type: string
+permissions:
+  contents: read
+jobs:
+  master:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install FFmpeg if missing
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Download scene clips from Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p raw_clips
+          gh release download "$RELEASE_TAG" --repo sagarahir7755-stack/pentatoon-ffmpeg-studio --pattern 'scene_*.mp4' --dir ./raw_clips
+          compgen -G './raw_clips/scene_*.mp4' >/dev/null || { echo 'No release scene clips' >&2; exit 1; }
+      - name: Master reel
+        env:
+          CUE_FILE: ${{ inputs.cue_file }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 master_reel.py --input-dir ./raw_clips --cue-file "$CUE_FILE" --output ./output/final_master_reel.mp4
+      - name: Upload uncompressed artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-master-reel
+          path: ./output/final_master_reel.mp4
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Notify Telegram (four text lines only)
+        shell: bash
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CUE_FILE: ${{ inputs.cue_file }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          from pathlib import Path
+          token = os.environ["TELEGRAM_BOT_TOKEN"]
+          chat = os.environ["TELEGRAM_CHAT_ID"]
+          if not token or not chat: raise SystemExit("Telegram secrets missing")
+          titles = json.loads(Path(os.environ["CUE_FILE"]).read_text(encoding="utf-8"))["titles"]
+          labels = [("YT Shorts","youtube_shorts"),("IG Reels","instagram_reels"),("FB Reels","facebook_reels")]
+          lines = []
+          for label, key in labels:
+              title = titles[key].replace("\n", " ").strip()
+              if not title or "#" in title: raise SystemExit("Invalid Telegram title: " + key)
+              lines.append(label + ": " + title)
+          lines.append("Download: https://github.com/sagarahir7755-stack/pentatoon-ffmpeg-studio/actions/runs/" + os.environ["RUN_ID"])
+          payload = urllib.parse.urlencode({"chat_id":chat,"text":"\n".join(lines),"disable_web_page_preview":"true"}).encode()
+          with urllib.request.urlopen(urllib.request.Request("https://api.telegram.org/bot"+token+"/sendMessage",data=payload),timeout=30) as response:
+              if not json.load(response).get("ok"): raise SystemExit("Telegram message failed")
+          PY
