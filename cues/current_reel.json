@@ -1,9 +1,9 @@
 {
-  "reel_id": "taklubos_bartan_bhaukaal",
+  "reel_id": "lokandkeys_banana_peel",
   "titles": {
-    "youtube_shorts": "टकलूबॉस का पहलवानी भौकाल vs चाची के बर्तन",
-    "instagram_reels": "ट्रक खींचने वाला पहलवान बर्तन धोने भाग गया",
-    "facebook_reels": "चाची की एक आवाज़ में निकल गया टकलूबॉस का भौकाल"
+    "youtube_shorts": "लोकंडकीज़ की बाज़ जैसी नज़र vs केले का छिलका",
+    "instagram_reels": "चींटी दिख गई बस केले का छिलका छूट गया",
+    "facebook_reels": "बाज़ जैसी नज़र का भौकाल और केले पर हवा में पलटी"
   },
   "bgm_segments": [
     {
@@ -15,76 +15,75 @@
     {
       "file": "bgm/sneaky_pizzicato.mp3",
       "start_scene": 4,
-      "start_offset_s": 0.951923076923,
+      "start_offset_s": 0.85,
       "end_scene": 6,
       "base_gain_db": -18.5,
       "finale_swell_db": 3
     }
   ],
   "bgm_freeze_drops": [
-    { "scene": 4, "at_s": 0.001923076923, "duration_s": 0.95 }
+    { "scene": 4, "at_s": 0.0, "duration_s": 0.85 }
   ],
   "scenes": [
     {
       "file": "scene_01.mp4",
       "framing": "multi",
       "trim_in": 0.05,
-      "trim_out": 5.65,
+      "trim_out": 5.75,
       "speed": 1.04,
       "audio_lead_j_cut_s": 0,
-      "audio_tail_l_cut_s": 0.14,
+      "audio_tail_l_cut_s": 0.12,
       "camera_fx": [],
       "sfx": [
-        { "file": "assets/sfx/whoosh.mp3", "at_s": 0.3, "gain_db": -11 },
-        { "file": "assets/sfx/pop.mp3", "at_s": 3.5, "gain_db": -12 }
+        { "file": "assets/sfx/whoosh.mp3", "at_s": 0.25, "gain_db": -11 },
+        { "file": "assets/sfx/pop.mp3", "at_s": 4.85, "gain_db": -12 }
       ]
     },
     {
       "file": "scene_02.mp4",
-      "framing": "solo",
+      "framing": "multi",
       "trim_in": 0.05,
-      "trim_out": 5.75,
+      "trim_out": 5.2,
       "speed": 1.04,
-      "audio_lead_j_cut_s": 0.12,
-      "audio_tail_l_cut_s": 0.15,
+      "audio_lead_j_cut_s": 0.1,
+      "audio_tail_l_cut_s": 0.12,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 1.92, "duration_s": 0.2, "hold_s": 1.05, "zoom": 1.15 }
+        { "type": "crash_zoom", "at_s": 2.15, "duration_s": 0.2, "hold_s": 1.35, "zoom": 1.1 }
       ],
       "sfx": [
-        { "file": "assets/sfx/pop.mp3", "at_s": 0.95, "gain_db": -11 },
-        { "file": "assets/sfx/pop.mp3", "at_s": 2.05, "gain_db": -10 }
+        { "file": "assets/sfx/pop.mp3", "at_s": 2.35, "gain_db": -11 }
       ]
     },
     {
       "file": "scene_03.mp4",
       "framing": "solo",
       "trim_in": 0.05,
-      "trim_out": 5.7,
+      "trim_out": 5.8,
       "speed": 1.04,
       "audio_lead_j_cut_s": 0.1,
       "audio_tail_l_cut_s": 0,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 3.45, "duration_s": 0.2, "hold_s": 0.9, "zoom": 1.14 }
+        { "type": "crash_zoom", "at_s": 2.85, "duration_s": 0.2, "hold_s": 1.35, "zoom": 1.15 }
       ],
       "sfx": [
-        { "file": "assets/sfx/whoosh.mp3", "at_s": 3.45, "gain_db": -10 }
+        { "file": "assets/sfx/whoosh.mp3", "at_s": 3.75, "gain_db": -11 }
       ]
     },
     {
       "file": "scene_04.mp4",
       "framing": "solo",
-      "trim_in": 0.1,
+      "trim_in": 0.05,
       "trim_out": 5.85,
       "speed": 1,
       "audio_lead_j_cut_s": 0,
-      "audio_tail_l_cut_s": 0.12,
+      "audio_tail_l_cut_s": 0.1,
       "camera_fx": [
-        { "type": "impact_shake", "at_s": 0.15, "duration_s": 0.22, "strength_px": 7 },
-        { "type": "crash_zoom", "at_s": 3.8, "duration_s": 0.2, "hold_s": 1.35, "zoom": 1.15 }
+        { "type": "crash_zoom", "at_s": 2.95, "duration_s": 0.2, "hold_s": 1.25, "zoom": 1.15 }
       ],
       "sfx": [
         { "file": "assets/sfx/record_scratch.mp3", "at_s": 0.05, "gain_db": -9 },
-        { "file": "assets/sfx/quack_fail.mp3", "at_s": 4.95, "gain_db": -11 }
+        { "file": "assets/sfx/pop.mp3", "at_s": 3.05, "gain_db": -12 },
+        { "file": "assets/sfx/whoosh.mp3", "at_s": 4.7, "gain_db": -11 }
       ]
     },
     {
@@ -94,14 +93,14 @@
       "trim_out": 6.85,
       "speed": 1,
       "audio_lead_j_cut_s": 0,
-      "audio_tail_l_cut_s": 0.14,
+      "audio_tail_l_cut_s": 0.12,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 0.2, "duration_s": 0.2, "hold_s": 0.8, "zoom": 1.1 },
-        { "type": "impact_shake", "at_s": 0.2, "duration_s": 0.24, "strength_px": 7 }
+        { "type": "impact_shake", "at_s": 1.95, "duration_s": 0.26, "strength_px": 8 },
+        { "type": "crash_zoom", "at_s": 2.95, "duration_s": 0.2, "hold_s": 1.15, "zoom": 1.1 }
       ],
       "sfx": [
-        { "file": "assets/sfx/dramatic_sting.mp3", "at_s": 0.12, "gain_db": -12 },
-        { "file": "assets/sfx/whoosh.mp3", "at_s": 5.55, "gain_db": -9 }
+        { "file": "assets/sfx/boing.mp3", "at_s": 1.95, "gain_db": -11 },
+        { "file": "assets/sfx/quack_fail.mp3", "at_s": 6.1, "gain_db": -11 }
       ]
     },
     {
@@ -110,10 +109,10 @@
       "trim_in": 0,
       "trim_out": 4.95,
       "speed": 1,
-      "audio_lead_j_cut_s": 0.1,
+      "audio_lead_j_cut_s": 0.08,
       "audio_tail_l_cut_s": 0,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 2.95, "duration_s": 0.2, "hold_s": 1.5, "zoom": 1.08 }
+        { "type": "crash_zoom", "at_s": 2.85, "duration_s": 0.25, "hold_s": 1.7, "zoom": 1.08 }
       ],
       "sfx": []
     }
