@@ -4,7 +4,9 @@ import argparse
 import json
 import logging
 import math
+import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -124,6 +126,51 @@ def validate(cue, folder):
         num(drop["duration_s"],"freeze length",.001)
     return logo,clips,starts,durations,source_durations,total
 
+def measure_volume(path, start, end):
+    """Read levels from audio only, on the requested source or timeline window."""
+    result=subprocess.run(
+        ["ffmpeg","-hide_banner","-nostdin","-nostats","-v","info","-i",str(path),
+         "-map","0:a:0","-vn","-sn","-dn","-af",
+         f"atrim=start={start:.6f}:end={end:.6f},asetpts=PTS-STARTPTS,volumedetect",
+         "-f","null","-"],
+        check=True,capture_output=True,text=True)
+    def level(name):
+        match=re.search(rf"{name}:\s*(-?inf|[-+]?\d+(?:\.\d+)?)\s*dB",result.stderr)
+        if not match:
+            raise RuntimeError(f"Dialogue QC: {name} missing for {path} ({start:.6f}-{end:.6f}s)")
+        return float(match.group(1))
+    return level("mean_volume"),level("max_volume")
+
+def verify_dialogue(path, clips, scenes, starts, durations):
+    """Inspect the actual dialogue bus used by the master, before BGM/SFX mixing."""
+    failures=[]
+    for i,(clip,scene,start,length) in enumerate(zip(clips,scenes,starts,durations),1):
+        end=start+length
+        mean,peak=measure_volume(path,start,end)
+        LOG.info("Dialogue QC scene %02d [%.3f-%.3fs]: mean_volume=%.1f dB, max_volume=%.1f dB",
+                 i,start,end,mean,peak)
+        if i==1:
+            continue
+        # Inspect the interior as well: adjacent J/L-cut shoulders must not
+        # hide a missing scene's dialogue. Compare to the same source window.
+        edge=min(.22,length/4)
+        if peak < -60:
+            low,high=start,end
+        else:
+            low,high=start+edge,end-edge
+            _,core_peak=measure_volume(path,low,high)
+            if core_peak >= -60:
+                continue
+        src_low=scene["trim_in"]+(low-start)*scene["speed"]
+        src_high=min(scene["trim_out"],scene["trim_in"]+(high-start)*scene["speed"])
+        _,source_peak=measure_volume(clip,src_low,src_high)
+        if source_peak >= -60:
+            failures.append(f"scene {i:02d} ({low:.3f}-{high:.3f}s; source peak {source_peak:.1f} dB)")
+        else:
+            LOG.warning("Dialogue QC scene %02d: quiet timeline window matches quiet source (%.1f dB)",i,source_peak)
+    if failures:
+        raise RuntimeError("Dialogue QC failed: silent dialogue despite audible source: "+", ".join(failures))
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--input-dir",required=True,type=Path)
@@ -132,9 +179,13 @@ def main():
     args=ap.parse_args()
     logging.basicConfig(level=logging.INFO,format="%(levelname)s %(message)s")
     cue=json.loads(args.cue_file.read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory(prefix="pentatoon-dialogue-") as work:
+        render_master(args,cue,Path(work))
+
+def render_master(args,cue,work):
     logo,clips,starts,durations,source_durations,total=validate(cue,args.input_dir)
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    ins=[]; graph=[]
+    ins=[]; graph=[]; dialogue_graph=[]
     def source(path,loop=False):
         idx=len(ins); ins.append((path,loop)); return idx
     indexes=[source(path) for path in clips]
@@ -149,24 +200,50 @@ def main():
         vf+=["setsar=1","eq=contrast=1.04:saturation=1.08:gamma=1.01","unsharp=5:5:0.45:5:5:0.0","format=yuv420p"]
         graph.append(",".join(vf)+f"[{v}]"); videos.append(f"[{v}]")
         # J/L bridges use actual source audio shoulder, rather than shifting synchronized speech.
-        lead=min(scene.get("audio_lead_j_cut_s",0),a/speed)
+        lead=min(scene.get("audio_lead_j_cut_s",0),a/speed,offset)
         tail=min(scene.get("audio_tail_l_cut_s",0),max(0,(source_length-b)/speed))
         astart=max(0,a-lead*speed); aend=min(source_length,b+tail*speed)
         audio_duration=(aend-astart)/speed
         position=max(0,offset-lead)
-        graph.append(f"[{idx}:a]atrim=start={f(astart)}:end={f(aend)},asetpts=PTS-STARTPTS,atempo={f(speed)},"
+        # Place dialogue by inserting actual PCM silence. Do not rely on
+        # timestamps or adelay surviving the atempo/amix combination.
+        tempo=f"atempo={f(speed)}," if abs(speed-1.0)>1e-4 else ""
+        raw=f"raw_{d}"
+        dialogue_graph.append(f"[{idx}:a]atrim=start={f(astart)}:end={f(aend)},asetpts=PTS-STARTPTS,{tempo}"
             "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
             f"afade=t=in:st=0:d={f(min(.025,audio_duration/2))},"
             f"afade=t=out:st={f(max(0,audio_duration-.025))}:d={f(min(.025,audio_duration/2))},"
-            f"adelay={round(position*1000)}:all=1,atrim=duration={f(total)}[{d}]")
+            f"asetpts=N/SR/TB[{raw}]")
+        padded=raw
+        if position>.001:
+            pad=f"pad_{i}"
+            padded=f"{d}_padded"
+            dialogue_graph.append(f"anullsrc=r=48000:cl=stereo:d={position:.6f},"
+                f"aformat=sample_fmts=fltp:channel_layouts=stereo,asetpts=PTS-STARTPTS[{pad}]")
+            dialogue_graph.append(f"[{pad}][{raw}]concat=n=2:v=0:a=1,asetpts=PTS-STARTPTS[{padded}]")
+        dialogue_graph.append(f"[{padded}]asetpts=N/SR/TB,apad=whole_dur={total:.6f},atrim=duration={total:.6f},"
+            f"asetpts=N/SR/TB[{d}]")
         voices.append(f"[{d}]")
     graph.append("".join(videos)+f"concat=n={len(videos)}:v=1:a=0[video]")
     graph.append(f"[{logo_index}:v]format=rgba,scale=130:-1:flags=lanczos[logo]")
     graph.append("[video][logo]overlay=x=W-w-18:y=H-h-18:format=auto:eof_action=repeat,format=yuv420p[vout]")
-    graph.append("".join(voices)+f"amix=inputs={len(voices)}:normalize=0:dropout_transition=0,"
+    dialogue_graph.append("".join(voices)+f"amix=inputs={len(voices)}:duration=longest:normalize=0:dropout_transition=0,"
         f"atrim=duration={f(total)},highpass=f=85,equalizer=f=3000:t=q:w=1.2:g=2.5,"
         "acompressor=threshold=-18dB:ratio=3:attack=8:release=120,"
-        "loudnorm=I=-16:TP=-1.5:LRA=9:linear=false,aresample=48000[dialogue]")
+        "loudnorm=I=-16:TP=-1.5:LRA=9:linear=false,aresample=48000,asetpts=N/SR/TB,"
+        f"apad=whole_dur={total:.6f},atrim=duration={total:.6f},asetpts=N/SR/TB[dialogue]")
+    # Render and check the actual isolated dialogue PCM before the video pass.
+    # The final mix reads this same float WAV, so QC cannot see other buses,
+    # and video encoding cannot prematurely end the QC output.
+    dialogue_wav=work/"dialogue.wav"
+    dialogue_cmd=["ffmpeg","-hide_banner","-y"]
+    for clip in clips:
+        dialogue_cmd+=["-i",str(clip)]
+    dialogue_cmd+=["-filter_complex",";".join(dialogue_graph),"-map","[dialogue]",
+        "-c:a","pcm_f32le","-ar","48000","-ac","2",str(dialogue_wav)]
+    subprocess.run(dialogue_cmd,check=True)
+    verify_dialogue(dialogue_wav,clips,cue["scenes"],starts,durations)
+    dialogue_idx=source(dialogue_wav)
     effects=[]
     for i,(scene,start) in enumerate(zip(cue["scenes"],starts),1):
         for j,e in enumerate(scene.get("sfx",[]),1):
@@ -209,7 +286,7 @@ def main():
         tag=f"freeze{j}"
         graph.append(f"[{previous}]volume=0:enable='between(t,{f(begin)},{f(stop)})'[{tag}]")
         previous=tag
-    graph.append("[dialogue]asplit=2[voice_master][detector]")
+    graph.append(f"[{dialogue_idx}:a]asplit=2[voice_master][detector]")
     graph.append(f"[{previous}][detector]sidechaincompress=threshold=0.035:ratio=10:attack=12:release=300:makeup=1,atrim=duration={f(total)}[bgm]")
     ambient_dir=ROOT/"assets/ambience"
     tracks=sorted(x for x in ambient_dir.iterdir() if x.is_file() and x.suffix.lower() in (".mp3",".wav",".m4a",".flac",".ogg",".aac")) if ambient_dir.is_dir() else []

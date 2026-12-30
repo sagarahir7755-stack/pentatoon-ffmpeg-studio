@@ -77,7 +77,7 @@
         {
           "file": "assets/sfx/cash_register.mp3",
           "at_s": 3.3,
-          "gain_db": -9
+          "gain_db": -11
         }
       ]
     },
@@ -193,13 +193,7 @@
           "zoom": 1.08
         }
       ],
-      "sfx": [
-        {
-          "file": "assets/sfx/comic_stinger.mp3",
-          "at_s": 0.45,
-          "gain_db": -13
-        }
-      ]
+      "sfx": []
     }
   ]
 }
