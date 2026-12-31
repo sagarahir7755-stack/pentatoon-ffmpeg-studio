@@ -1,89 +1,92 @@
 {
-  "reel_id": "lokandkeys_banana_peel",
+  "reel_id": "eleraat_cheeni_rakshas",
   "titles": {
-    "youtube_shorts": "लोकंडकीज़ की बाज़ जैसी नज़र vs केले का छिलका",
-    "instagram_reels": "चींटी दिख गई बस केले का छिलका छूट गया",
-    "facebook_reels": "बाज़ जैसी नज़र का भौकाल और केले पर हवा में पलटी"
+    "youtube_shorts": "एलेराट की बहादुरी vs पेंटिनपप्पू की दो चम्मच चीनी",
+    "instagram_reels": "असली राक्षस आया और दो चम्मच चीनी मांग ली",
+    "facebook_reels": "चुटकी में राक्षस भगाने वाला शूरवीर चीनी देखकर भाग गया"
   },
   "bgm_segments": [
     {
-      "file": "bgm/desi_swag_boss.mp3",
+      "file": "bgm/cartoon_orchestra.mp3",
       "start_scene": 1,
       "end_scene": 3,
-      "base_gain_db": -18
+      "base_gain_db": -17.5
     },
     {
-      "file": "bgm/sneaky_pizzicato.mp3",
+      "file": "bgm/cartoon_comedy_2.mp3",
       "start_scene": 4,
-      "start_offset_s": 0.85,
+      "start_offset_s": 1.6,
       "end_scene": 6,
-      "base_gain_db": -18.5,
+      "base_gain_db": -18,
       "finale_swell_db": 3
     }
   ],
   "bgm_freeze_drops": [
-    { "scene": 4, "at_s": 0.0, "duration_s": 0.85 }
+    { "scene": 4, "at_s": 0.0, "duration_s": 0.9 }
   ],
   "scenes": [
     {
       "file": "scene_01.mp4",
       "framing": "multi",
-      "trim_in": 0.05,
-      "trim_out": 5.75,
+      "trim_in": 0.15,
+      "trim_out": 5.7,
       "speed": 1.04,
       "audio_lead_j_cut_s": 0,
-      "audio_tail_l_cut_s": 0.12,
-      "camera_fx": [],
+      "audio_tail_l_cut_s": 0.14,
+      "camera_fx": [
+        { "type": "crash_zoom", "at_s": 3.3, "duration_s": 0.2, "hold_s": 1.25, "zoom": 1.08 }
+      ],
       "sfx": [
-        { "file": "assets/sfx/whoosh.mp3", "at_s": 0.25, "gain_db": -11 },
-        { "file": "assets/sfx/pop.mp3", "at_s": 4.85, "gain_db": -12 }
+        { "file": "assets/sfx/whoosh.mp3", "at_s": 0.1, "gain_db": -11 },
+        { "file": "assets/sfx/pop.mp3", "at_s": 4.75, "gain_db": -12 }
       ]
     },
     {
       "file": "scene_02.mp4",
-      "framing": "multi",
-      "trim_in": 0.05,
-      "trim_out": 5.2,
-      "speed": 1.04,
-      "audio_lead_j_cut_s": 0.1,
-      "audio_tail_l_cut_s": 0.12,
+      "framing": "solo",
+      "trim_in": 0.2,
+      "trim_out": 5.7,
+      "speed": 1.05,
+      "audio_lead_j_cut_s": 0.12,
+      "audio_tail_l_cut_s": 0.14,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 2.15, "duration_s": 0.2, "hold_s": 1.35, "zoom": 1.1 }
+        { "type": "crash_zoom", "at_s": 2.15, "duration_s": 0.2, "hold_s": 1.65, "zoom": 1.16 }
       ],
       "sfx": [
-        { "file": "assets/sfx/pop.mp3", "at_s": 2.35, "gain_db": -11 }
+        { "file": "assets/sfx/pop.mp3", "at_s": 1.7, "gain_db": -11 }
       ]
     },
     {
       "file": "scene_03.mp4",
       "framing": "solo",
-      "trim_in": 0.05,
-      "trim_out": 5.8,
-      "speed": 1.04,
-      "audio_lead_j_cut_s": 0.1,
+      "trim_in": 0.2,
+      "trim_out": 4.9,
+      "speed": 1.03,
+      "audio_lead_j_cut_s": 0.12,
       "audio_tail_l_cut_s": 0,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 2.85, "duration_s": 0.2, "hold_s": 1.35, "zoom": 1.15 }
+        { "type": "crash_zoom", "at_s": 3.2, "duration_s": 0.2, "hold_s": 1.15, "zoom": 1.16 }
       ],
       "sfx": [
-        { "file": "assets/sfx/whoosh.mp3", "at_s": 3.75, "gain_db": -11 }
+        { "file": "assets/sfx/whoosh.mp3", "at_s": 2.0, "gain_db": -11 },
+        { "file": "assets/sfx/vine_boom.mp3", "at_s": 4.35, "gain_db": -10 }
       ]
     },
     {
       "file": "scene_04.mp4",
       "framing": "solo",
       "trim_in": 0.05,
-      "trim_out": 5.85,
+      "trim_out": 5.8,
       "speed": 1,
       "audio_lead_j_cut_s": 0,
       "audio_tail_l_cut_s": 0.1,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 2.95, "duration_s": 0.2, "hold_s": 1.25, "zoom": 1.15 }
+        { "type": "crash_zoom", "at_s": 3.2, "duration_s": 0.2, "hold_s": 1.8, "zoom": 1.15 }
       ],
       "sfx": [
-        { "file": "assets/sfx/record_scratch.mp3", "at_s": 0.05, "gain_db": -9 },
-        { "file": "assets/sfx/pop.mp3", "at_s": 3.05, "gain_db": -12 },
-        { "file": "assets/sfx/whoosh.mp3", "at_s": 4.7, "gain_db": -11 }
+        { "file": "assets/sfx/dramatic_sting.mp3", "at_s": 0.05, "gain_db": -10 },
+        { "file": "assets/sfx/record_scratch.mp3", "at_s": 1.5, "gain_db": -10 },
+        { "file": "assets/sfx/pop.mp3", "at_s": 5.25, "gain_db": -12 }
       ]
     },
     {
@@ -93,26 +96,27 @@
       "trim_out": 6.85,
       "speed": 1,
       "audio_lead_j_cut_s": 0,
-      "audio_tail_l_cut_s": 0.12,
+      "audio_tail_l_cut_s": 0.14,
       "camera_fx": [
-        { "type": "impact_shake", "at_s": 1.95, "duration_s": 0.26, "strength_px": 8 },
-        { "type": "crash_zoom", "at_s": 2.95, "duration_s": 0.2, "hold_s": 1.15, "zoom": 1.1 }
+        { "type": "crash_zoom", "at_s": 0.75, "duration_s": 0.2, "hold_s": 1.45, "zoom": 1.1 },
+        { "type": "impact_shake", "at_s": 3.6, "duration_s": 0.26, "strength_px": 8 }
       ],
       "sfx": [
-        { "file": "assets/sfx/boing.mp3", "at_s": 1.95, "gain_db": -11 },
-        { "file": "assets/sfx/quack_fail.mp3", "at_s": 6.1, "gain_db": -11 }
+        { "file": "assets/sfx/gulp.mp3", "at_s": 0.05, "gain_db": -11 },
+        { "file": "assets/sfx/whoosh.mp3", "at_s": 4.65, "gain_db": -11.5 },
+        { "file": "assets/sfx/quack_fail.mp3", "at_s": 5.35, "gain_db": -12 }
       ]
     },
     {
       "file": "scene_06.mp4",
       "framing": "multi",
-      "trim_in": 0,
+      "trim_in": 0.25,
       "trim_out": 4.95,
       "speed": 1,
-      "audio_lead_j_cut_s": 0.08,
+      "audio_lead_j_cut_s": 0.12,
       "audio_tail_l_cut_s": 0,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 2.85, "duration_s": 0.25, "hold_s": 1.7, "zoom": 1.08 }
+        { "type": "crash_zoom", "at_s": 2.65, "duration_s": 0.25, "hold_s": 1.65, "zoom": 1.08 }
       ],
       "sfx": []
     }
