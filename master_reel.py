@@ -64,7 +64,7 @@ def zoom_filter(effects, length, idx, framing=None):
         s=lambda x:f"({x}*{x}*(3-2*{x}))"
         zoom=f"(1+{f(effective-1)}*({s(rise)}-{s(fall)}))"
     else: zoom="1"
-    chain=[f"scale=w='trunc(1080*({zoom})/2)*2':h='trunc(1920*({zoom})/2)*2':eval=frame:flags=lanczos"]
+    chain=[f"scale=w='trunc(1080*({zoom})/2)*2':h='trunc(1920*({zoom})/2)*2':eval=frame:flags=lanczos+accurate_rnd+full_chroma_int"]
     sx=sy="0"
     if shakes:
         sh=shakes[0]
@@ -195,9 +195,9 @@ def render_master(args,cue,work):
         a,b,speed=scene["trim_in"],scene["trim_out"],scene["speed"]
         v=f"v{i}"; d=f"d{i}"
         vf=[f"[{idx}:v]trim=start={f(a)}:end={f(b)}","setpts=PTS-STARTPTS",f"setpts=PTS/{f(speed)}",
-            "scale=1080:1920:flags=lanczos","setsar=1","fps=30"]
+            "scale=1080:1920:flags=lanczos+accurate_rnd+full_chroma_int","setsar=1","fps=30"]
         vf+=zoom_filter(scene.get("camera_fx",[]),duration,i,scene.get("framing"))
-        vf+=["setsar=1","eq=contrast=1.04:saturation=1.08:gamma=1.01","unsharp=5:5:0.45:5:5:0.0","format=yuv420p"]
+        vf+=["setsar=1","format=yuv420p"]
         graph.append(",".join(vf)+f"[{v}]"); videos.append(f"[{v}]")
         # J/L bridges use actual source audio shoulder, rather than shifting synchronized speech.
         lead=min(scene.get("audio_lead_j_cut_s",0),a/speed,offset)
@@ -305,8 +305,9 @@ def render_master(args,cue,work):
         if loop: command+=["-stream_loop","-1"]
         command+=["-i",str(path)]
     command+=["-filter_complex",";".join(graph),"-map","[vout]","-map","[aout]",
-        "-c:v","libx264","-profile:v","high","-preset","slow","-crf","16",
-        "-pix_fmt","yuv420p","-movflags","+faststart","-r","30",
+        "-c:v","libx264","-profile:v","high","-crf","16","-preset","slow",
+        "-pix_fmt","yuv420p","-r","30","-colorspace","bt709",
+        "-color_primaries","bt709","-color_trc","bt709","-movflags","+faststart",
         "-c:a","aac","-ar","48000","-ac","2","-b:a","192k","-t",f(total),str(args.output)]
     LOG.info("Rendering %d scenes, %.3fs; SFX %d",len(clips),total,len(effects))
     subprocess.run(command,check=True)
