@@ -1,13 +1,13 @@
 {
-  "reel_id": "solocholo_laddoo_betrayal",
+  "reel_id": "fonfold_kodibhai_mirchi_shart",
   "titles": {
-    "youtube_shorts": "Obadoba Ke Desi Laddoo Chori Aur Solocholo Ki Paltu Dosti",
-    "instagram_reels": "Laddoo Khaye Solocholo Ne Aur Chanta Pada Feyrenix Ko",
-    "facebook_reels": "Aise Gaddar Dost Hon To Dushman Ki Kya Zaroorat Hai Yaar"
+    "youtube_shorts": "Kodibhai Ka Royal Bhaukal vs Fonfold Ki 500 Wali Desi Mirchi Shart",
+    "instagram_reels": "500 Ki Shart Mein Desi Mirchi Khate Hi Kodibhai Ke Kaan Se Nikla Dhuaan",
+    "facebook_reels": "Teekha Kahan Laga Ye To Dopahar Ki Garmi Hai Kodibhai Mirchi Comedy"
   },
   "bgm_segments": [
     {
-      "file": "bgm/sneaky_pizzicato.mp3",
+      "file": "bgm/cartoon_comedy_1.mp3",
       "start_scene": 1,
       "end_scene": 2,
       "base_gain_db": -16
@@ -16,12 +16,12 @@
       "file": "bgm/desi_swag_boss.mp3",
       "start_scene": 3,
       "start_offset_s": 0.9,
-      "end_scene": 7,
+      "end_scene": 6,
       "base_gain_db": -16
     },
     {
       "file": "bgm/cartoon_comedy_2.mp3",
-      "start_scene": 8,
+      "start_scene": 7,
       "end_scene": 9,
       "base_gain_db": -15.5,
       "finale_swell_db": 2.5
@@ -29,143 +29,144 @@
   ],
   "bgm_freeze_drops": [
     { "scene": 3, "at_s": 0.0, "duration_s": 0.85 },
-    { "scene": 6, "at_s": 0.6, "duration_s": 0.6 },
-    { "scene": 7, "at_s": 3.4, "duration_s": 0.65 }
+    { "scene": 5, "at_s": 1.35, "duration_s": 0.7 },
+    { "scene": 9, "at_s": 2.6, "duration_s": 0.7 }
   ],
   "scenes": [
     {
       "file": "scene_01.mp4",
       "framing": "multi",
-      "trim_in": 0.05,
-      "trim_out": 5.75,
+      "trim_in": 0.15,
+      "trim_out": 5.85,
       "speed": 1.04,
       "audio_lead_j_cut_s": 0,
       "audio_tail_l_cut_s": 0.1,
       "camera_fx": [],
       "sfx": [
-        { "file": "assets/sfx/pop.mp3", "at_s": 3.95, "gain_db": -11.5 }
+        { "file": "assets/sfx/pop.mp3", "at_s": 5.2, "gain_db": -11.5 }
       ]
     },
     {
       "file": "scene_02.mp4",
       "framing": "solo",
       "trim_in": 0.05,
-      "trim_out": 4.9,
+      "trim_out": 4.85,
       "speed": 1.04,
       "audio_lead_j_cut_s": 0.08,
       "audio_tail_l_cut_s": 0,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 3.15, "duration_s": 0.2, "hold_s": 1.2, "zoom": 1.15 }
+        { "type": "crash_zoom", "at_s": 3.05, "duration_s": 0.2, "hold_s": 1.35, "zoom": 1.15 }
       ],
       "sfx": [
-        { "file": "assets/sfx/pop.mp3", "at_s": 4.4, "gain_db": -11.5 }
+        { "file": "assets/sfx/pop.mp3", "at_s": 4.35, "gain_db": -11.5 }
       ]
     },
     {
       "file": "scene_03.mp4",
       "framing": "solo",
-      "trim_in": 0.35,
-      "trim_out": 5.8,
+      "trim_in": 0.1,
+      "trim_out": 6.15,
       "speed": 1.02,
       "audio_lead_j_cut_s": 0,
       "audio_tail_l_cut_s": 0.1,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 4.1, "duration_s": 0.2, "hold_s": 1.0, "zoom": 1.15 }
+        { "type": "crash_zoom", "at_s": 3.8, "duration_s": 0.2, "hold_s": 1.85, "zoom": 1.16 }
       ],
       "sfx": [
         { "file": "assets/sfx/dramatic_sting.mp3", "at_s": 0.05, "gain_db": -9.5 },
-        { "file": "assets/sfx/vine_boom.mp3", "at_s": 4.85, "gain_db": -10.5 }
+        { "file": "assets/sfx/cash_register.mp3", "at_s": 5.1, "gain_db": -10.5 }
       ]
     },
     {
       "file": "scene_04.mp4",
       "framing": "solo",
-      "trim_in": 0.05,
-      "trim_out": 5.95,
-      "speed": 1.02,
+      "trim_in": 0.1,
+      "trim_out": 6.8,
+      "speed": 1.04,
       "audio_lead_j_cut_s": 0.08,
-      "audio_tail_l_cut_s": 0.08,
+      "audio_tail_l_cut_s": 0,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 4.65, "duration_s": 0.18, "hold_s": 0.95, "zoom": 1.16 }
+        { "type": "crash_zoom", "at_s": 4.15, "duration_s": 0.2, "hold_s": 2.0, "zoom": 1.15 }
       ],
       "sfx": [
-        { "file": "assets/sfx/record_scratch.mp3", "at_s": 0.05, "gain_db": -10.5 },
-        { "file": "assets/sfx/gulp.mp3", "at_s": 5.15, "gain_db": -10 }
+        { "file": "assets/sfx/pop.mp3", "at_s": 6.15, "gain_db": -11.5 }
       ]
     },
     {
       "file": "scene_05.mp4",
       "framing": "multi",
-      "trim_in": 0.1,
-      "trim_out": 6.85,
-      "speed": 1.02,
-      "audio_lead_j_cut_s": 0.08,
+      "trim_in": 0.05,
+      "trim_out": 5.95,
+      "speed": 1,
+      "audio_lead_j_cut_s": 0,
       "audio_tail_l_cut_s": 0,
       "camera_fx": [
-        { "type": "impact_shake", "at_s": 4.25, "duration_s": 0.22, "strength_px": 6 }
+        { "type": "impact_shake", "at_s": 1.45, "duration_s": 0.25, "strength_px": 8 }
       ],
       "sfx": [
-        { "file": "assets/sfx/vine_boom.mp3", "at_s": 4.25, "gain_db": -10 }
+        { "file": "assets/sfx/whistle_up.mp3", "at_s": 1.45, "gain_db": -11 },
+        { "file": "assets/sfx/spin_whistle.mp3", "at_s": 3.05, "gain_db": -12.5 },
+        { "file": "assets/sfx/bonk.mp3", "at_s": 4.75, "gain_db": -10.5 }
       ]
     },
     {
       "file": "scene_06.mp4",
-      "framing": "multi",
-      "trim_in": 0.15,
-      "trim_out": 4.95,
-      "speed": 1,
-      "audio_lead_j_cut_s": 0,
-      "audio_tail_l_cut_s": 0,
+      "framing": "solo",
+      "trim_in": 0.05,
+      "trim_out": 4.9,
+      "speed": 1.02,
+      "audio_lead_j_cut_s": 0.06,
+      "audio_tail_l_cut_s": 0.08,
       "camera_fx": [
-        { "type": "impact_shake", "at_s": 0.85, "duration_s": 0.26, "strength_px": 8 }
+        { "type": "crash_zoom", "at_s": 1.45, "duration_s": 0.2, "hold_s": 2.3, "zoom": 1.15 }
       ],
       "sfx": [
-        { "file": "assets/sfx/slap_pop.mp3", "at_s": 0.85, "gain_db": -9 },
-        { "file": "assets/sfx/spin_whistle.mp3", "at_s": 1.35, "gain_db": -11.5 },
-        { "file": "assets/sfx/bonk.mp3", "at_s": 3.85, "gain_db": -11 }
+        { "file": "assets/sfx/cash_register.mp3", "at_s": 2.45, "gain_db": -11 }
       ]
     },
     {
       "file": "scene_07.mp4",
-      "framing": "solo",
-      "trim_in": 0.05,
-      "trim_out": 6.8,
-      "speed": 1,
-      "audio_lead_j_cut_s": 0,
-      "audio_tail_l_cut_s": 0,
-      "camera_fx": [
-        { "type": "crash_zoom", "at_s": 3.45, "duration_s": 0.18, "hold_s": 2.85, "zoom": 1.16 }
-      ],
-      "sfx": [
-        { "file": "assets/sfx/vine_boom.mp3", "at_s": 3.45, "gain_db": -9.5 }
-      ]
-    },
-    {
-      "file": "scene_08.mp4",
       "framing": "multi",
-      "trim_in": 0.05,
-      "trim_out": 3.95,
-      "speed": 1,
+      "trim_in": 0.15,
+      "trim_out": 4.95,
+      "speed": 1.02,
       "audio_lead_j_cut_s": 0,
       "audio_tail_l_cut_s": 0.08,
       "camera_fx": [],
       "sfx": [
-        { "file": "assets/sfx/dizzy_trill.mp3", "at_s": 0.1, "gain_db": -12.5 }
+        { "file": "assets/sfx/dizzy_trill.mp3", "at_s": 0.15, "gain_db": -12.5 }
+      ]
+    },
+    {
+      "file": "scene_08.mp4",
+      "framing": "solo",
+      "trim_in": 0.05,
+      "trim_out": 5.95,
+      "speed": 1,
+      "audio_lead_j_cut_s": 0.06,
+      "audio_tail_l_cut_s": 0,
+      "camera_fx": [
+        { "type": "crash_zoom", "at_s": 4.55, "duration_s": 0.2, "hold_s": 1.15, "zoom": 1.16 }
+      ],
+      "sfx": [
+        { "file": "assets/sfx/record_scratch.mp3", "at_s": 0.05, "gain_db": -11 },
+        { "file": "assets/sfx/quack_fail.mp3", "at_s": 4.65, "gain_db": -10.5 }
       ]
     },
     {
       "file": "scene_09.mp4",
       "framing": "solo",
-      "trim_in": 0.1,
-      "trim_out": 5.95,
+      "trim_in": 0.15,
+      "trim_out": 6.85,
       "speed": 1,
-      "audio_lead_j_cut_s": 0.05,
+      "audio_lead_j_cut_s": 0,
       "audio_tail_l_cut_s": 0,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 4.75, "duration_s": 0.22, "hold_s": 0.8, "zoom": 1.15 }
+        { "type": "crash_zoom", "at_s": 2.75, "duration_s": 0.18, "hold_s": 3.7, "zoom": 1.16 }
       ],
       "sfx": [
-        { "file": "assets/sfx/fail_trombone.mp3", "at_s": 4.95, "gain_db": -10 }
+        { "file": "assets/sfx/vine_boom.mp3", "at_s": 2.75, "gain_db": -9.5 },
+        { "file": "assets/sfx/comic_stinger.mp3", "at_s": 5.55, "gain_db": -10.5 }
       ]
     }
   ]
