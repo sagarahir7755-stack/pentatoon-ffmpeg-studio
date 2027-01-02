@@ -1,122 +1,171 @@
 {
-  "reel_id": "choncheena_udhaar_munim",
+  "reel_id": "solocholo_laddoo_betrayal",
   "titles": {
-    "youtube_shorts": "चोनचीना का गायब जादू vs दुकानदार का नया मुनीम ब्रोकलीबादशाह",
-    "instagram_reels": "चार सौ का उधार बचाने गायब बना चोनचीना सामने आ गया ब्रोकलीबादशाह",
-    "facebook_reels": "खाली हवा की वसूली करने आया दुकानदार चाचा का नया मुनीम"
+    "youtube_shorts": "Obadoba Ke Desi Laddoo Chori Aur Solocholo Ki Paltu Dosti",
+    "instagram_reels": "Laddoo Khaye Solocholo Ne Aur Chanta Pada Feyrenix Ko",
+    "facebook_reels": "Aise Gaddar Dost Hon To Dushman Ki Kya Zaroorat Hai Yaar"
   },
   "bgm_segments": [
     {
-      "file": "bgm/cartoon_comedy_2.mp3",
+      "file": "bgm/sneaky_pizzicato.mp3",
       "start_scene": 1,
-      "end_scene": 4,
+      "end_scene": 2,
       "base_gain_db": -16
     },
     {
       "file": "bgm/desi_swag_boss.mp3",
-      "start_scene": 5,
-      "start_offset_s": 0.95,
-      "end_scene": 6,
-      "base_gain_db": -16,
+      "start_scene": 3,
+      "start_offset_s": 0.9,
+      "end_scene": 7,
+      "base_gain_db": -16
+    },
+    {
+      "file": "bgm/cartoon_comedy_2.mp3",
+      "start_scene": 8,
+      "end_scene": 9,
+      "base_gain_db": -15.5,
       "finale_swell_db": 2.5
     }
   ],
   "bgm_freeze_drops": [
-    { "scene": 5, "at_s": 0.0, "duration_s": 0.9 }
+    { "scene": 3, "at_s": 0.0, "duration_s": 0.85 },
+    { "scene": 6, "at_s": 0.6, "duration_s": 0.6 },
+    { "scene": 7, "at_s": 3.4, "duration_s": 0.65 }
   ],
   "scenes": [
     {
       "file": "scene_01.mp4",
       "framing": "multi",
-      "trim_in": 0.1,
-      "trim_out": 5.6,
+      "trim_in": 0.05,
+      "trim_out": 5.75,
       "speed": 1.04,
       "audio_lead_j_cut_s": 0,
-      "audio_tail_l_cut_s": 0.12,
+      "audio_tail_l_cut_s": 0.1,
       "camera_fx": [],
       "sfx": [
-        { "file": "assets/sfx/whoosh.mp3", "at_s": 0.55, "gain_db": -11 },
-        { "file": "assets/sfx/pop.mp3", "at_s": 4.65, "gain_db": -11.5 }
+        { "file": "assets/sfx/pop.mp3", "at_s": 3.95, "gain_db": -11.5 }
       ]
     },
     {
       "file": "scene_02.mp4",
       "framing": "solo",
       "trim_in": 0.05,
-      "trim_out": 4.85,
+      "trim_out": 4.9,
       "speed": 1.04,
       "audio_lead_j_cut_s": 0.08,
-      "audio_tail_l_cut_s": 0.1,
+      "audio_tail_l_cut_s": 0,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 2.95, "duration_s": 0.2, "hold_s": 1.35, "zoom": 1.15 }
+        { "type": "crash_zoom", "at_s": 3.15, "duration_s": 0.2, "hold_s": 1.2, "zoom": 1.15 }
       ],
       "sfx": [
-        { "file": "assets/sfx/pop.mp3", "at_s": 4.1, "gain_db": -11.5 }
+        { "file": "assets/sfx/pop.mp3", "at_s": 4.4, "gain_db": -11.5 }
       ]
     },
     {
       "file": "scene_03.mp4",
       "framing": "solo",
-      "trim_in": 0.1,
-      "trim_out": 5.65,
+      "trim_in": 0.35,
+      "trim_out": 5.8,
       "speed": 1.02,
-      "audio_lead_j_cut_s": 0.1,
+      "audio_lead_j_cut_s": 0,
       "audio_tail_l_cut_s": 0.1,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 1.45, "duration_s": 0.2, "hold_s": 2.3, "zoom": 1.15 }
+        { "type": "crash_zoom", "at_s": 4.1, "duration_s": 0.2, "hold_s": 1.0, "zoom": 1.15 }
       ],
       "sfx": [
-        { "file": "assets/sfx/cash_register.mp3", "at_s": 1.5, "gain_db": -10.5 },
-        { "file": "assets/sfx/comic_stinger.mp3", "at_s": 4.9, "gain_db": -11 }
+        { "file": "assets/sfx/dramatic_sting.mp3", "at_s": 0.05, "gain_db": -9.5 },
+        { "file": "assets/sfx/vine_boom.mp3", "at_s": 4.85, "gain_db": -10.5 }
       ]
     },
     {
       "file": "scene_04.mp4",
       "framing": "solo",
-      "trim_in": 0.15,
-      "trim_out": 5.55,
+      "trim_in": 0.05,
+      "trim_out": 5.95,
       "speed": 1.02,
-      "audio_lead_j_cut_s": 0.1,
-      "audio_tail_l_cut_s": 0,
+      "audio_lead_j_cut_s": 0.08,
+      "audio_tail_l_cut_s": 0.08,
       "camera_fx": [
-        { "type": "crash_zoom", "at_s": 2.9, "duration_s": 0.2, "hold_s": 1.85, "zoom": 1.16 }
+        { "type": "crash_zoom", "at_s": 4.65, "duration_s": 0.18, "hold_s": 0.95, "zoom": 1.16 }
       ],
       "sfx": [
-        { "file": "assets/sfx/whoosh.mp3", "at_s": 1.55, "gain_db": -10.5 },
-        { "file": "assets/sfx/record_scratch.mp3", "at_s": 4.7, "gain_db": -10.5 }
+        { "file": "assets/sfx/record_scratch.mp3", "at_s": 0.05, "gain_db": -10.5 },
+        { "file": "assets/sfx/gulp.mp3", "at_s": 5.15, "gain_db": -10 }
       ]
     },
     {
       "file": "scene_05.mp4",
       "framing": "multi",
       "trim_in": 0.1,
-      "trim_out": 5.7,
-      "speed": 1,
-      "audio_lead_j_cut_s": 0,
-      "audio_tail_l_cut_s": 0.1,
+      "trim_out": 6.85,
+      "speed": 1.02,
+      "audio_lead_j_cut_s": 0.08,
+      "audio_tail_l_cut_s": 0,
       "camera_fx": [
-        { "type": "impact_shake", "at_s": 3.85, "duration_s": 0.22, "strength_px": 6 }
+        { "type": "impact_shake", "at_s": 4.25, "duration_s": 0.22, "strength_px": 6 }
       ],
       "sfx": [
-        { "file": "assets/sfx/dramatic_sting.mp3", "at_s": 0.05, "gain_db": -9.5 },
-        { "file": "assets/sfx/vine_boom.mp3", "at_s": 4.75, "gain_db": -10 }
+        { "file": "assets/sfx/vine_boom.mp3", "at_s": 4.25, "gain_db": -10 }
       ]
     },
     {
       "file": "scene_06.mp4",
       "framing": "multi",
-      "trim_in": 0.45,
-      "trim_out": 6.95,
+      "trim_in": 0.15,
+      "trim_out": 4.95,
       "speed": 1,
-      "audio_lead_j_cut_s": 0.08,
+      "audio_lead_j_cut_s": 0,
       "audio_tail_l_cut_s": 0,
       "camera_fx": [
-        { "type": "impact_shake", "at_s": 0.45, "duration_s": 0.22, "strength_px": 6 }
+        { "type": "impact_shake", "at_s": 0.85, "duration_s": 0.26, "strength_px": 8 }
       ],
       "sfx": [
-        { "file": "assets/sfx/gulp.mp3", "at_s": 0.05, "gain_db": -10.5 },
-        { "file": "assets/sfx/vine_boom.mp3", "at_s": 3.6, "gain_db": -10.5 },
-        { "file": "assets/sfx/fail_trombone.mp3", "at_s": 5.85, "gain_db": -9.5 }
+        { "file": "assets/sfx/slap_pop.mp3", "at_s": 0.85, "gain_db": -9 },
+        { "file": "assets/sfx/spin_whistle.mp3", "at_s": 1.35, "gain_db": -11.5 },
+        { "file": "assets/sfx/bonk.mp3", "at_s": 3.85, "gain_db": -11 }
+      ]
+    },
+    {
+      "file": "scene_07.mp4",
+      "framing": "solo",
+      "trim_in": 0.05,
+      "trim_out": 6.8,
+      "speed": 1,
+      "audio_lead_j_cut_s": 0,
+      "audio_tail_l_cut_s": 0,
+      "camera_fx": [
+        { "type": "crash_zoom", "at_s": 3.45, "duration_s": 0.18, "hold_s": 2.85, "zoom": 1.16 }
+      ],
+      "sfx": [
+        { "file": "assets/sfx/vine_boom.mp3", "at_s": 3.45, "gain_db": -9.5 }
+      ]
+    },
+    {
+      "file": "scene_08.mp4",
+      "framing": "multi",
+      "trim_in": 0.05,
+      "trim_out": 3.95,
+      "speed": 1,
+      "audio_lead_j_cut_s": 0,
+      "audio_tail_l_cut_s": 0.08,
+      "camera_fx": [],
+      "sfx": [
+        { "file": "assets/sfx/dizzy_trill.mp3", "at_s": 0.1, "gain_db": -12.5 }
+      ]
+    },
+    {
+      "file": "scene_09.mp4",
+      "framing": "solo",
+      "trim_in": 0.1,
+      "trim_out": 5.95,
+      "speed": 1,
+      "audio_lead_j_cut_s": 0.05,
+      "audio_tail_l_cut_s": 0,
+      "camera_fx": [
+        { "type": "crash_zoom", "at_s": 4.75, "duration_s": 0.22, "hold_s": 0.8, "zoom": 1.15 }
+      ],
+      "sfx": [
+        { "file": "assets/sfx/fail_trombone.mp3", "at_s": 4.95, "gain_db": -10 }
       ]
     }
   ]
